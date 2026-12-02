@@ -1,0 +1,27 @@
+# CyberGuard AI theme: teal-tinted graphite surfaces, soft white text, emerald and cyan accents.
+# Streamlit reads this file when you start the dashboard from the project root.
+# Every colour here also exists in frontend/palette.py (used by the CSS and the charts).
+
+[theme]
+base = "dark"
+primaryColor = "#34d399"
+backgroundColor = "#0c1416"
+secondaryBackgroundColor = "#121b1e"
+textColor = "#e8f0ee"
+linkColor = "#22d3ee"
+borderColor = "#26363a"
+baseRadius = "10px"
+greenColor = "#6bc58f"
+redColor = "#f87171"
+yellowColor = "#fbbf24"
+orangeColor = "#fbbf24"
+blueColor = "#60a5fa"
+violetColor = "#a78bfa"
+grayColor = "#869b9c"
+
+[theme.sidebar]
+backgroundColor = "#081012"
+secondaryBackgroundColor = "#121b1e"
+
+[browser]
+gatherUsageStats = false

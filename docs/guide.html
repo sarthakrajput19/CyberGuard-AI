@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberGuard AI v3.3.1 interactive guide</title>
+<meta name="description" content="Interactive guide to CyberGuard AI: screenshots, diagrams, setup, website import, API and verification status.">
+<style>
+:root {
+  --bg:#0a1214; --card:#121b1e; --edge:#26363a; --text:#e8f0ee; --muted:#a5b8b8; --soft:#0f181a;
+  --a1:#34d399; --a2:#22d3ee; --a3:#a78bfa; --a4:#fbbf24; --a5:#f87171; --glow:rgba(52,211,153,.55);
+  --pill:rgba(52,211,153,.14); --shadow:rgba(0,0,0,.45); --code:#0b1214; color-scheme:dark;
+}
+html[data-theme="light"] {
+  --bg:#f2f8f7; --card:#ffffff; --edge:#cddad9; --text:#0f1f1e; --muted:#44585a; --soft:#eaf3f2;
+  --a1:#046a4d; --a2:#0b6882; --a3:#6d28d9; --a4:#b93a0a; --a5:#b91c1c; --glow:rgba(14,116,144,.45);
+  --pill:rgba(4,106,77,.12); --shadow:rgba(15,31,30,.12); --code:#eef5f4; color-scheme:light;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif; }
+body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background:radial-gradient(900px 420px at 8% -8%, color-mix(in srgb, var(--a1) 16%, transparent), transparent 70%),
+             radial-gradient(800px 420px at 96% -10%, color-mix(in srgb, var(--a3) 14%, transparent), transparent 70%); }
+a { color:var(--a2); }
+[hidden] { display:none !important; }
+code, pre { font-family:Consolas,Menlo,"Liberation Mono",monospace; }
+code { background:var(--soft); border:1px solid var(--edge); border-radius:6px; padding:1px 6px; font-size:.88em; }
+
+header.top { position:sticky; top:0; z-index:20; display:flex; gap:14px; align-items:center; flex-wrap:wrap; padding:12px 22px;
+  background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--edge); }
+.brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; letter-spacing:-.01em; }
+.brand i { width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg,var(--a1),var(--a2)); box-shadow:0 0 14px var(--glow); }
+.brand small { font-weight:500; color:var(--muted); font-size:12px; }
+.grow { flex:1; }
+.search { position:relative; min-width:220px; flex:0 1 360px; }
+.search input { width:100%; padding:9px 12px 9px 12px; border-radius:11px; border:1px solid var(--edge); background:var(--card); color:var(--text); font:inherit; }
+.search input:focus, button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--a2); outline-offset:2px; }
+.seg { display:inline-flex; border:1px solid var(--edge); border-radius:11px; overflow:hidden; background:var(--card); }
+.seg button { border:0; background:transparent; color:var(--muted); padding:8px 14px; font:inherit; font-weight:600; cursor:pointer; }
+.seg button[aria-pressed="true"] { color:var(--text); background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 28%,transparent),color-mix(in srgb,var(--a2) 24%,transparent)); }
+
+.shell { display:grid; grid-template-columns:230px minmax(0,1fr); gap:26px; max-width:1360px; margin:0 auto; padding:22px; }
+nav.tabs { position:sticky; top:76px; align-self:start; display:flex; flex-direction:column; gap:6px; }
+nav.tabs button { text-align:left; border:1.5px solid transparent; background:transparent; color:var(--muted); padding:10px 14px; border-radius:12px; font:inherit; font-weight:600; cursor:pointer; }
+nav.tabs button:hover { color:var(--text); background:var(--soft); }
+nav.tabs button[aria-current="page"] { color:var(--text);
+  background:linear-gradient(var(--card),var(--card)) padding-box, linear-gradient(135deg,var(--a1),var(--a2),var(--a3)) border-box; box-shadow:0 0 22px -8px var(--glow); }
+main { min-width:0; }
+.js .panel { display:none; }
+.js .panel.on, .searching .panel { display:block; }
+.searching .panel.nomatch { display:none !important; }
+h1 { font-size:30px; letter-spacing:-.02em; margin:.1em 0 .2em; }
+h2 { font-size:22px; margin:1.6em 0 .5em; letter-spacing:-.01em; }
+h2:first-child { margin-top:.2em; }
+h3 { font-size:16px; margin:.2em 0 .4em; }
+p { margin:.5em 0; }
+.lead { color:var(--muted); font-size:16px; max-width:80ch; }
+.muted { color:var(--muted); }
+.grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); }
+.card { border:1.5px solid transparent; border-radius:16px; padding:16px 18px; margin:14px 0;
+  background:linear-gradient(var(--card),var(--card)) padding-box, linear-gradient(135deg,var(--a1),var(--a2) 55%,var(--a3)) border-box;
+  box-shadow:0 0 30px -14px var(--glow), 0 16px 30px -26px var(--shadow); }
+.grid .card { margin:0; }
+.card.c2 { background:linear-gradient(var(--card),var(--card)) padding-box, linear-gradient(135deg,var(--a2),var(--a3)) border-box; }
+.card.c3 { background:linear-gradient(var(--card),var(--card)) padding-box, linear-gradient(135deg,var(--a3),var(--a5)) border-box; }
+.card.c4 { background:linear-gradient(var(--card),var(--card)) padding-box, linear-gradient(135deg,var(--a4),var(--a1)) border-box; }
+.tag { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 10px; border-radius:99px; color:var(--a1); background:var(--pill); border:1px solid color-mix(in srgb,var(--a1) 45%,transparent); }
+.tag.warn { color:var(--a4); background:color-mix(in srgb,var(--a4) 14%,transparent); border-color:color-mix(in srgb,var(--a4) 45%,transparent); }
+.tag.bad { color:var(--a5); background:color-mix(in srgb,var(--a5) 13%,transparent); border-color:color-mix(in srgb,var(--a5) 45%,transparent); }
+.tag.info { color:var(--a2); background:color-mix(in srgb,var(--a2) 13%,transparent); border-color:color-mix(in srgb,var(--a2) 45%,transparent); }
+button.act { border:1px solid var(--edge); background:var(--soft); color:var(--text); padding:7px 13px; border-radius:10px; font:inherit; font-weight:600; cursor:pointer; }
+button.act:hover { border-color:var(--a2); }
+select.act, input.act { border:1px solid var(--edge); background:var(--card); color:var(--text); border-radius:10px; font:inherit; }
+img.shot { width:100%; height:auto; display:block; border-radius:12px; border:1px solid var(--edge); cursor:zoom-in; background:var(--soft); }
+img.hero { width:100%; height:auto; border-radius:16px; border:1px solid var(--edge); }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--edge); vertical-align:top; }
+th { color:var(--muted); font-size:12px; letter-spacing:.07em; text-transform:uppercase; }
+.scroll { overflow-x:auto; }
+.pre-wrap { position:relative; margin:10px 0; }
+pre { margin:0; padding:14px 16px; border-radius:12px; background:var(--code); border:1px solid var(--edge); overflow-x:auto; font-size:13px; line-height:1.55; }
+.pre-wrap button { position:absolute; top:8px; right:8px; border:1px solid var(--edge); background:var(--card); color:var(--muted); border-radius:8px; padding:3px 10px; font:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+.pre-wrap button:hover { color:var(--text); border-color:var(--a2); }
+.checks { list-style:none; padding:0; margin:0; }
+.checks li { margin:12px 0; }
+.checks label { display:flex; gap:10px; align-items:flex-start; cursor:pointer; font-weight:600; }
+.checks input { margin-top:5px; width:17px; height:17px; accent-color:var(--a1); }
+.checks .body { margin:6px 0 0 27px; font-weight:400; }
+.picker { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px; }
+.picker button { border:1px solid var(--edge); background:var(--card); color:var(--muted); padding:7px 14px; border-radius:99px; font:inherit; font-weight:600; cursor:pointer; }
+.picker button[aria-pressed="true"] { color:var(--text); border-color:var(--a1); box-shadow:0 0 16px -6px var(--glow); }
+.pair { display:grid; gap:14px; grid-template-columns:1fr 1fr; }
+.pair figure { margin:0; }
+.pair figcaption { font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+.controls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.thumbs { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+.thumbs figure { margin:0; }
+.thumbs figcaption { margin-top:6px; font-weight:600; font-size:14px; }
+.thumbs figcaption span { display:block; font-weight:400; color:var(--muted); font-size:13px; }
+.stepper .dots { display:flex; gap:8px; margin:6px 0 14px; flex-wrap:wrap; }
+.stepper .dots button { width:36px; height:36px; border-radius:50%; border:1.5px solid var(--edge); background:var(--card); color:var(--muted); font:inherit; font-weight:700; cursor:pointer; }
+.stepper .dots button[aria-current="step"] { color:var(--text); border-color:var(--a1); box-shadow:0 0 18px -4px var(--glow); }
+.stepper .dots button.done { color:var(--a1); border-color:color-mix(in srgb,var(--a1) 50%,transparent); }
+.bar { height:6px; border-radius:99px; background:var(--soft); overflow:hidden; border:1px solid var(--edge); }
+.bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3)); transition:width .3s; }
+.tester input { width:110px; padding:8px 10px; border-radius:10px; border:1px solid var(--edge); background:var(--card); color:var(--text); font:inherit; }
+.level { display:inline-block; padding:4px 14px; border-radius:99px; font-weight:700; }
+.level.High { color:var(--a5); background:color-mix(in srgb,var(--a5) 14%,transparent); border:1px solid var(--a5); }
+.level.Medium { color:var(--a4); background:color-mix(in srgb,var(--a4) 14%,transparent); border:1px solid var(--a4); }
+.level.Low { color:var(--a1); background:var(--pill); border:1px solid var(--a1); }
+.meter { display:flex; height:12px; border-radius:99px; overflow:hidden; border:1px solid var(--edge); margin:12px 0 4px; }
+.meter i:nth-child(1) { flex:5; background:var(--a1); opacity:.8; } .meter i:nth-child(2) { flex:5; background:var(--a4); opacity:.85; } .meter i:nth-child(3) { flex:5; background:var(--a5); opacity:.9; }
+.marker { position:relative; height:16px; }
+.marker b { position:absolute; top:0; width:0; height:0; border:7px solid transparent; border-bottom-color:var(--text); transform:translateX(-7px); transition:left .25s; }
+details.q { border:1px solid var(--edge); border-radius:12px; background:var(--card); margin:10px 0; }
+details.q summary { cursor:pointer; padding:12px 16px; font-weight:600; }
+details.q .ans { padding:0 16px 14px; color:var(--muted); }
+details.q[open] { border-color:var(--a2); }
+.msg { color:var(--a2); font-weight:600; min-height:1.4em; }
+footer { max-width:1360px; margin:10px auto 40px; padding:0 22px; color:var(--muted); font-size:13px; }
+
+#lb { position:fixed; inset:0; z-index:50; background:rgba(3,8,9,.88); display:flex; align-items:center; justify-content:center; flex-direction:column; padding:20px; }
+#lb img { max-width:min(1500px,94vw); max-height:80vh; border-radius:12px; border:1px solid #33484c; background:#0c1416; }
+#lb .cap { color:#d9e6e4; margin:12px 0 0; text-align:center; max-width:80ch; }
+#lb button { position:absolute; border:1px solid #44585c; background:rgba(18,27,30,.9); color:#e8f0ee; border-radius:50%; width:46px; height:46px; font-size:22px; cursor:pointer; }
+#lb .x { top:18px; right:22px; } #lb .p { left:18px; top:50%; } #lb .n { right:18px; top:50%; }
+
+.nojs nav.tabs, .nojs .search, .nojs .seg { display:none; }
+@media (max-width:900px) {
+  .shell { grid-template-columns:1fr; padding:14px; }
+  nav.tabs { position:static; flex-direction:row; flex-wrap:wrap; }
+  .pair { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .bar i, .marker b { transition:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><i></i> CyberGuard AI <small>v3.3.1 interactive guide</small></div>
+  <div class="grow"></div>
+  <div class="search"><input id="q" type="search" placeholder="Search the guide (press / to jump here)" aria-label="Search this guide" autocomplete="off"></div>
+  <div class="seg" role="group" aria-label="Guide colour mode">
+    <button type="button" data-mode="dark" aria-pressed="true">Dark</button>
+    <button type="button" data-mode="light" aria-pressed="false">Light</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" data-tab="start">1. Start here</button>
+    <button type="button" data-tab="new">2. What is new</button>
+    <button type="button" data-tab="pages">3. Screenshots</button>
+    <button type="button" data-tab="diagrams">4. Diagrams</button>
+    <button type="button" data-tab="data">5. Load a dataset</button>
+    <button type="button" data-tab="how">6. How it works</button>
+    <button type="button" data-tab="config">7. Settings</button>
+    <button type="button" data-tab="status">8. What was tested</button>
+    <button type="button" data-tab="help">9. Help</button>
+  </nav>
+
+  <main>
+    <p id="msg" class="msg" aria-live="polite"></p>
+
+    <!-- 1 -->
+    <section class="panel" id="p-start">
+      <h1>CyberGuard AI</h1>
+      <p class="lead">An Isolation Forest behind a FastAPI backend, a Streamlit dashboard in front with a <b>dark and light mode</b>, a read-only collector for the sockets of the computer it runs on, and a loader that takes a dataset from a file or from a website. The model says how <b>unusual</b> a record is. It never says a record is a confirmed attack.</p>
+      <div class="card" data-s="hero overview dark light side by side screenshot">
+        <img class="hero" src="images/hero.png" alt="The Overview page in dark mode and light mode side by side" data-lb="hero">
+        <p class="muted" style="margin-bottom:0">Click the picture to enlarge it. These are previews with real numbers, not captures of a running app (see tab 8).</p>
+      </div>
+      <h2>Run it in six steps</h2>
+      <div class="card" data-s="install setup windows venv pip uvicorn streamlit pytest quick start">
+        <p class="muted">Tick each step as you go. Ticks are remembered in this browser only. You need Python 3.10 or newer.</p>
+        <ul class="checks">
+          <li><label><input type="checkbox" data-k="s1"> Create a virtual environment and install the packages</label>
+            <div class="body"><div class="pre-wrap"><pre>cd CyberGuard-AI
+py -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt</pre></div>
+            <span class="muted">PowerShell: activate with <code>.venv\Scripts\Activate.ps1</code>. macOS or Linux: <code>python3 -m venv .venv</code> and <code>source .venv/bin/activate</code>.</span></div></li>
+          <li><label><input type="checkbox" data-k="s2"> Start the API (terminal 1)</label>
+            <div class="body"><div class="pre-wrap"><pre>uvicorn backend.main:app --host 127.0.0.1 --port 8000</pre></div>
+            <span class="muted">The first start trains the model and saves it. API docs: <code>http://127.0.0.1:8000/docs</code></span></div></li>
+          <li><label><input type="checkbox" data-k="s3"> Start the dashboard (terminal 2)</label>
+            <div class="body"><div class="pre-wrap"><pre>streamlit run frontend\dashboard.py</pre></div>
+            <span class="muted">Open <code>http://localhost:8501</code>. The Dark / Light switch is at the top right.</span></div></li>
+          <li><label><input type="checkbox" data-k="s4"> Run a scan</label>
+            <div class="body">Detection Center, Dataset Scan, <b>Run dataset scan</b>. Overview, Threat Analysis and Reports fill in from it.</div></li>
+          <li><label><input type="checkbox" data-k="s5"> Use your own data (optional)</label>
+            <div class="body">Traffic Explorer, Data &amp; Model Information, Use your own data. Upload a file or load one from a website (tab 5).</div></li>
+          <li><label><input type="checkbox" data-k="s6"> Run the tests (optional)</label>
+            <div class="body"><div class="pre-wrap"><pre>pip install -r requirements-dev.txt
+python -m pytest</pre></div></div></li>
+        </ul>
+      </div>
+      <div class="card c2" data-s="administrator process names permission windows">
+        <h3>Process names on Live Network</h3>
+        <p>To let Live Network resolve the names of system processes, start the API from a terminal opened with "Run as administrator". Without it the page says "Process info unavailable" instead of guessing.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="panel" id="p-new">
+      <h2>What is new in v3.3.1</h2>
+      <p class="lead">This release answers a screenshot of the real app in light mode: pale chart text, flat boxes and a crowded control row. Below it, the six things asked for in v3.3.</p>
+      <div class="grid">
+        <div class="card" data-s="lighting inside boxes glow light inner sheen attractive"><span class="tag">Light</span><h3>Lighting inside the boxes</h3>
+          <p>A soft emerald light in one corner and a violet light in the opposite corner of every card, panel, table and expander, plus a thin inner glow. The light drifts slowly across the border.</p>
+          <button class="act" type="button" data-go="pages">See the screenshots</button></div>
+        <div class="card c2" data-s="pie donut chart glow rings lighting"><span class="tag info">Charts</span><h3>Glowing donuts</h3>
+          <p>Three light rings outside and two inside each donut, in the colour of every slice. Each chart also sits on a faint radial light. Real Plotly was not available here, so check this one on your machine.</p></div>
+        <div class="card c3" data-s="outer border glow stronger two tone emerald violet hover"><span class="tag">Borders</span><h3>A stronger outer glow</h3>
+          <p>The glow around the outer line is brighter and has two tones. It grows on hover. Light mode has softer values of its own.</p></div>
+        <div class="card c4" data-s="refresh button overlap wrap columns controls"><span class="tag warn">Layout</span><h3>Controls no longer overlap</h3>
+          <p>Rows of controls wrap onto the next line when a column is narrower than 190 px. The exact cause in your window could not be seen, so tell me if anything still overlaps.</p></div>
+        <div class="card" data-s="chart text pale light mode theme none plotly labels bars"><span class="tag">Fix</span><h3>Pale chart text, found from your screenshot</h3>
+          <p>Streamlit's default chart theme was overriding the text colours. Charts now use <code>theme=None</code> with explicit colours, the radio dot was repainted, and bar charts show every label.</p></div>
+      </div>
+      <h3>Earlier: v3.3, the six things asked for</h3>
+      <p class="lead">Each card shows what changed. Buttons jump to the place where you can see it.</p>
+      <div class="grid">
+        <div class="card" data-s="glowing borders gradient attractive cards boxes"><span class="tag">Borders</span><h3>Glowing gradient borders</h3>
+          <p>Every card, panel, table, expander and the status bar has a gradient border with a soft glow. KPI cards also get a light that orbits the border on hover.</p>
+          <button class="act" type="button" data-go="pages">See the screenshots</button></div>
+        <div class="card c2" data-s="dark mode light mode white switch top bar theme"><span class="tag info">Modes</span><h3>Dark and Light, at the top</h3>
+          <p>A switch in the top bar of every page. The choice follows you between pages, and the charts and the clock follow it too. This guide has the same switch (top right).</p>
+          <button class="act" type="button" data-mode-set="light">Try light mode here</button></div>
+        <div class="card c3" data-s="charts colourful multiple colours glow lines bars donut palette"><span class="tag">Charts</span><h3>Lit-up, multi-colour charts</h3>
+          <p>A ten-colour palette. Lines glow, single-series bars use several colours, donut slices are separated. In light mode every chart colour is swapped for a deeper twin so it stays readable on white.</p>
+          <button class="act" type="button" data-go="diagrams">See the theme diagram</button></div>
+        <div class="card c4" data-s="clear ui contrast long values kpi readable"><span class="tag warn">Clarity</span><h3>A properly clear UI</h3>
+          <p>Larger card labels and notes. Long values such as <code>Server: network_traffic.csv</code> shrink and wrap instead of overflowing. Every text and background pair reaches contrast 4.5 in both modes.</p></div>
+        <div class="card" data-s="website url download dataset import csv"><span class="tag">Dataset</span><h3>A dataset from a website</h3>
+          <p>Traffic Explorer, Data &amp; Model Information, Use your own data, From a website. Paste an address, check the matched columns, press one button.</p>
+          <button class="act" type="button" data-go="data">Walk through it</button></div>
+        <div class="card c2" data-s="readme guide interactive screenshots diagrams images"><span class="tag info">Docs</span><h3>Interactive README and this guide</h3>
+          <p>A README with collapsible sections and dark or light pictures, this guide, 16 screenshots (8 pages in two modes) and 10 diagrams.</p></div>
+      </div>
+      <details class="q" data-s="v3.2 natural look greeting softer teal"><summary>Earlier: v3.2 a softer, more natural look</summary><div class="ans">A deep teal undertone, a faint glow at the top corners, a frosted header, a time-of-day greeting with one plain sentence on the Overview, and cards laid out so a row never ends with one lonely card. Motion stops when the operating system asks for reduced motion.</div></details>
+      <details class="q" data-s="v3.1 redesign seven pages navigation"><summary>Earlier: v3.1 UI and UX redesign</summary><div class="ans">Seven full-width navigation rows, a status bar, the Data &amp; Model Information tab, the Detection Center tabs, Reports with Markdown and CSV, a clock and calendar, and one real bug fix: the dashboard now chunks scan requests by the batch limit the API reports.</div></details>
+    </section>
+
+    <!-- 3 -->
+    <section class="panel" id="p-pages">
+      <h2>Screenshots</h2>
+      <div class="card c4" data-s="how screenshots made preview honest svg plotly streamlit loopback">
+        <span class="tag warn">Please read</span>
+        <p>I could not run the real Streamlit app in the build environment, so these are <b>previews</b>. Each page is HTML built from the project's <b>real stylesheet and real HTML builders</b>, drawn by headless Chrome. Every number is real (the 150 row dataset, the Isolation Forest, the scan, the live sockets), but the <b>charts are SVG drawings</b> of those numbers, not Plotly output, and the Streamlit widgets are imitated. The live readings were taken during a local loopback transfer, which is why upload and download match. Socket addresses are hidden.</p>
+      </div>
+      <div class="card" data-s="gallery overview live network traffic explorer detection threats reports settings screenshot">
+        <div class="controls">
+          <label for="shotmode"><b>Show</b></label>
+          <select id="shotmode" class="act" style="padding:7px 10px">
+            <option value="follow">Follow the guide mode</option>
+            <option value="dark">Always dark</option>
+            <option value="light">Always light</option>
+            <option value="both">Dark and light side by side</option>
+          </select>
+          <span class="muted">Click a picture to enlarge. Use the arrow keys inside the viewer.</span>
+        </div>
+        <div class="picker" id="shotpicker" role="group" aria-label="Choose a page"></div>
+        <div id="shotview"></div>
+        <p id="shotcap" class="muted"></p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="panel" id="p-diagrams">
+      <h2>Diagrams</h2>
+      <p class="lead">Plain SVG files in <code>docs/images/diagrams/</code>. They contain no scripts and open in any text editor. Click one to enlarge it.</p>
+      <div class="card" data-s="diagrams architecture data flow request lifecycle pipeline severity url import page map theme structure verification">
+        <div class="thumbs" id="diagramgrid"></div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="panel" id="p-data">
+      <h2>Load a dataset from a file or a website</h2>
+      <p class="lead">Traffic Explorer, Data &amp; Model Information, <b>Use your own data</b>. Two tabs: <b>Upload a file</b> (CSV up to 25 MB) and <b>From a website</b>. A downloaded file becomes the active dataset for every page and is scored by the deployed model. It does not retrain the model.</p>
+      <div class="card stepper" id="stepper" data-s="website import steps paste address download validate match columns round label">
+        <div class="dots" id="stepdots" role="group" aria-label="Steps"></div>
+        <div class="bar"><i id="stepbar"></i></div>
+        <h3 id="steptitle" style="margin-top:14px"></h3>
+        <p id="steptext"></p>
+        <p class="muted" id="stepcode"></p>
+        <div class="controls"><button class="act" type="button" id="stepprev">Back</button><button class="act" type="button" id="stepnext">Next</button></div>
+      </div>
+      <div class="card c2 scroll" data-s="safety rules private blocked redirects size time gzip login kaggle header rows delimiter">
+        <h3>What the download will and will not do</h3>
+        <table><thead><tr><th>Rule</th><th>Detail</th></tr></thead><tbody>
+          <tr><td>Schemes</td><td><code>http</code> and <code>https</code> only. No <code>ftp</code>, no <code>file</code>, no user name or password in the address.</td></tr>
+          <tr><td>Private targets</td><td>Addresses that resolve to this computer, a private network, a link-local address or a reserved range are blocked, and so is every redirect that leads there. Allow a trusted local server with <code>CYBERGUARD_ALLOW_PRIVATE_URLS=1</code>.</td></tr>
+          <tr><td>Size and time</td><td>At most 25 MB (checked while downloading), 5 seconds to connect, 25 seconds to read.</td></tr>
+          <tr><td>Redirects</td><td>At most 5, each one checked again.</td></tr>
+          <tr><td>Compression</td><td>gzip is unpacked, with the same 25 MB cap on the result.</td></tr>
+          <tr><td>Web pages</td><td>An HTML page is refused with a hint to open the file's Raw or Download link.</td></tr>
+          <tr><td>Rows</td><td>The first 100,000 rows are used, and the page says when the file was longer.</td></tr>
+          <tr><td>Login</td><td>Files that need a login are not supported, so a Kaggle download link will not work.</td></tr>
+          <tr><td>Header</td><td>A header row and at least two columns. Comma, semicolon, tab and pipe are detected.</td></tr>
+        </tbody></table>
+      </div>
+      <div class="card c3 scroll" data-s="public datasets unsw nb15 cic ids2017 nsl kdd match columns header style">
+        <h3>Public datasets, and what to expect</h3>
+        <p class="muted">These pages were found on the web while writing the README. They were not downloaded or tested with the importer. Read each page's own terms before using the data.</p>
+        <table><thead><tr><th>Dataset</th><th>Page</th><th>Note</th></tr></thead><tbody>
+          <tr><td>UNSW-NB15</td><td><a href="https://research.unsw.edu.au/projects/unsw-nb15-dataset" target="_blank" rel="noopener noreferrer">research.unsw.edu.au</a></td><td>Free for academic research. Commercial use must be agreed with the authors.</td></tr>
+          <tr><td>CIC-IDS2017</td><td><a href="https://www.unb.ca/cic/datasets/ids-2017.html" target="_blank" rel="noopener noreferrer">unb.ca</a></td><td>Flow-level data with labels, from the Canadian Institute for Cybersecurity.</td></tr>
+          <tr><td>NSL-KDD</td><td><a href="https://unb.ca/cic/datasets/nsl.html" target="_blank" rel="noopener noreferrer">unb.ca</a></td><td>That page said the dataset was not available when this was written. Files without a header row are not accepted.</td></tr>
+        </tbody></table>
+        <p><b>Be realistic about the match.</b> None of these has exactly the five columns this project uses (<code>port</code>, <code>connections</code>, <code>bytes_sent</code>, <code>bytes_received</code>, <code>failed_connections</code>). For header styles like these, the matcher picks:</p>
+        <table><thead><tr><th>Header style</th><th>Matched on its own</th><th>Left for you</th></tr></thead><tbody>
+          <tr><td><code>Destination Port</code>, <code>Total Length of Fwd Packets</code>, <code>Label</code></td><td>port, bytes sent, bytes received, label</td><td>connections, failed connections</td></tr>
+          <tr><td><code>sbytes</code>, <code>dbytes</code>, <code>label</code></td><td>bytes sent, bytes received, label</td><td>port, connections, failed connections</td></tr>
+          <tr><td><code>src_bytes</code>, <code>dst_bytes</code>, <code>count</code>, <code>num_failed_logins</code>, <code>class</code></td><td>bytes sent, bytes received, connections, failed connections, label</td><td>port</td></tr>
+        </tbody></table>
+        <p>Whether a column you pick means the same thing as the feature is your decision. A packet count is not a connection count. A wrong choice gives a confident-looking but meaningless result.</p>
+      </div>
+      <div class="card" data-s="label column optional normal benign anomaly attack csv format">
+        <h3>Optional label column</h3>
+        <p>Add one column named <code>label</code>, <code>is_anomaly</code>, <code>anomaly</code>, <code>target</code>, <code>class</code> or <code>attack</code>. Labels are used only to measure the model, never to train it. <code>0</code>, <code>normal</code>, <code>benign</code>, <code>false</code>, <code>no</code> mean normal. <code>1</code>, <code>anomaly</code>, <code>attack</code>, <code>malicious</code>, <code>true</code>, <code>yes</code> mean anomalous. Blank or unrecognised values are counted and excluded, never guessed.</p>
+        <div class="pre-wrap"><pre>port,connections,bytes_sent,bytes_received,failed_connections,label
+443,12,3400,5100,0,0
+22,310,40,35,120,1</pre></div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="panel" id="p-how">
+      <h2>How it works</h2>
+      <div class="card tester" data-s="severity rule failed connections high medium low tester try">
+        <h3>Try the severity rule</h3>
+        <p class="muted">Severity is a separate rule on <code>failed_connections</code>. It is not produced by the model and the two are always shown side by side.</p>
+        <div class="controls"><label for="fc"><b>failed_connections</b></label><input id="fc" type="number" min="0" step="1" value="3"><span id="lvl" class="level Low">Low</span></div>
+        <div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="marker" aria-hidden="true"><b id="mk" style="left:0"></b></div>
+        <p class="muted" style="margin:0">Low below 5, Medium from 5, High from 10. The bar shows 0 to 15 and beyond.</p>
+        <p id="lvltext" class="muted"></p>
+      </div>
+      <div class="card c2" data-s="what is real not real accuracy anomaly score contamination synthetic live network packet capture">
+        <h3>What is real and what is not</h3>
+        <div class="scroll"><table><thead><tr><th>Topic</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Model</td><td>scikit-learn Isolation Forest, unsupervised: 100 trees, contamination 0.10, seed 42.</td></tr>
+          <tr><td>Accuracy, precision, recall, F1</td><td>Reported only with a label column of enough verified labels (at least 25 normal and 25 anomalous), and only on rows the model never trained on or was tuned on.</td></tr>
+          <tr><td><code>anomaly_score</code></td><td>The Isolation Forest decision function. Below 0 is flagged. Not a probability and not a confidence.</td></tr>
+          <tr><td>Anomaly count on training data</td><td>About the contamination share (10 percent) is flagged by construction. It is not a detection result.</td></tr>
+          <tr><td><code>data/network_traffic.csv</code></td><td>A synthetic 150 row sample with no labels, made by <code>scripts/generate_sample_data.py</code>.</td></tr>
+          <tr><td>Live Network</td><td>Real sockets and counters read from the operating system. Nothing simulated.</td></tr>
+          <tr><td>Traffic over time</td><td>Built only from real readings taken while the dashboard is open. The dataset has no timestamps.</td></tr>
+          <tr><td>Packet capture</td><td>Not implemented. Bytes per connection and failed connections cannot be collected, so live data is not scored.</td></tr>
+        </tbody></table></div>
+      </div>
+      <details class="q" data-s="evaluation labelled split validation test stability contamination log1p preprocessing"><summary>How the evaluation works, in order</summary>
+        <div class="ans"><ol>
+          <li><b>Data quality</b> for every dataset: blanks, text in numeric columns, infinite values, ports outside 1 to 65535, negatives, non-integers, duplicates, and rows where failed connections exceed connections. Invalid rows are rejected and counted.</li>
+          <li><b>Distributions</b> for each feature, and class balance when labels exist.</li>
+          <li><b>Stability check</b>, no labels needed: train on 80 percent, compare the share flagged on the unseen 20 percent with the contamination setting. It is not accuracy.</li>
+          <li><b>Labelled evaluation</b> with at least 25 normal and 25 anomalous rows: stratified 60/20/20 split, contamination and preprocessing chosen by validation F1, refit on train plus validation, scored once on the untouched test split. Precision, recall, F1, accuracy, balanced accuracy, ROC AUC, average precision, the majority-class baseline and the confusion matrix are shown. A metric that cannot be computed is shown as undefined, never as 0.</li>
+          <li><b>Without labels</b> the page says true accuracy cannot be established and shows no accuracy, precision, recall or F1.</li>
+        </ol></div></details>
+      <div class="card c3 scroll" data-s="api endpoints health ready predict batch model info train evaluate network snapshot">
+        <h3>API endpoints</h3>
+        <table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>
+          <tr><td><code>GET /health</code></td><td>Liveness, <code>model_ready</code> and <code>max_batch_size</code>.</td></tr>
+          <tr><td><code>GET /ready</code></td><td>200 only if predictions can be served, otherwise 503.</td></tr>
+          <tr><td><code>POST /predict</code></td><td>Score one record.</td></tr>
+          <tr><td><code>POST /predict/batch</code></td><td>Score up to <code>max_batch_size</code> records (default 5000, HTTP 413 above it).</td></tr>
+          <tr><td><code>GET /model/info</code></td><td>Features, hyperparameters, preprocessing, training rows, dataset SHA-256.</td></tr>
+          <tr><td><code>POST /model/train</code></td><td>Retrain on the server dataset.</td></tr>
+          <tr><td><code>POST /model/evaluate</code></td><td>Data checks and evaluation. Does not change the deployed model.</td></tr>
+          <tr><td><code>GET /network/snapshot</code></td><td>Read-only local sockets and interface counters.</td></tr>
+        </tbody></table>
+        <p>Every answer uses the same envelope: <code>{"success": true, "data": {...}, "error": null}</code>. Example (PowerShell):</p>
+        <div class="pre-wrap"><pre>Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/predict -ContentType "application/json" `
+  -Body '{"port":443,"connections":15,"bytes_sent":4500,"bytes_received":8200,"failed_connections":2}'</pre></div>
+      </div>
+      <div class="card" data-s="network collection psutil sockets counters not collectable netstat">
+        <h3>How network data is collected</h3>
+        <p><code>backend/network_collector.py</code> uses <code>psutil</code>, which queries the same TCP and UDP tables that <code>netstat</code> prints, plus the system interface counters. It is read-only. Interface counters are system-wide and cumulative since boot, so rates come from two snapshots. Bytes per connection, failed attempts and connections that open and close between two snapshots cannot be seen this way.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="panel" id="p-config">
+      <h2>Settings (environment variables)</h2>
+      <p class="lead">All optional. Set them before starting the API or the dashboard, for example <code>set CYBERGUARD_CONTAMINATION=0.05</code> in cmd or <code>$env:CYBERGUARD_CONTAMINATION="0.05"</code> in PowerShell.</p>
+      <div class="card scroll" data-s="configuration environment variables cyberguard contamination dataset path model path batch api url private urls">
+        <div class="controls" style="margin-bottom:8px"><label for="cfgfilter"><b>Filter</b></label><input id="cfgfilter" class="act" type="search" placeholder="type part of a name" style="min-width:240px"></div>
+        <table id="cfgtable"><thead><tr><th>Variable</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+          <tr><td><code>CYBERGUARD_DATASET_PATH</code></td><td><code>data/network_traffic.csv</code></td><td>Training CSV. Relative paths are relative to the project folder.</td></tr>
+          <tr><td><code>CYBERGUARD_MODEL_PATH</code></td><td><code>models/isolation_forest.joblib</code></td><td>Saved model location.</td></tr>
+          <tr><td><code>CYBERGUARD_CONTAMINATION</code></td><td><code>0.10</code></td><td>Expected anomaly share, above 0 and at most 0.5.</td></tr>
+          <tr><td><code>CYBERGUARD_N_ESTIMATORS</code></td><td><code>100</code></td><td>Number of trees.</td></tr>
+          <tr><td><code>CYBERGUARD_PREPROCESSING</code></td><td><code>none</code></td><td><code>none</code> or <code>log1p</code>.</td></tr>
+          <tr><td><code>CYBERGUARD_RANDOM_STATE</code></td><td><code>42</code></td><td>Seed.</td></tr>
+          <tr><td><code>CYBERGUARD_MIN_TRAINING_ROWS</code></td><td><code>10</code></td><td>Minimum valid rows to train.</td></tr>
+          <tr><td><code>CYBERGUARD_MAX_BATCH_SIZE</code></td><td><code>5000</code></td><td>Maximum records in one batch request.</td></tr>
+          <tr><td><code>CYBERGUARD_MAX_EVAL_ROWS</code></td><td><code>100000</code></td><td>Maximum rows for one evaluation (minimum 100).</td></tr>
+          <tr><td><code>CYBERGUARD_LOG_LEVEL</code></td><td><code>INFO</code></td><td><code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>.</td></tr>
+          <tr><td><code>CYBERGUARD_API_URL</code></td><td><code>http://127.0.0.1:8000</code></td><td>Where the dashboard finds the API.</td></tr>
+          <tr><td><code>CYBERGUARD_ALLOW_PRIVATE_URLS</code></td><td>unset</td><td>Set to <code>1</code> to let the website import reach this computer or a private network (a trusted local server). Read by the dashboard process.</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="panel" id="p-status">
+      <h2>What was tested and what was not</h2>
+      <div class="card" data-s="verification tests passed skipped mypy harness not run streamlit plotly fastapi windows real website">
+        <img class="shot" src="images/diagrams/verification.svg" alt="Verification matrix: what ran, what ran partly and what did not run" data-lb="status">
+        <p><span class="tag">Ran here</span> <code>python -m pytest</code>: <b>361 passed, 0 failed, 3 skipped</b>. mypy on <code>backend</code>, <code>frontend</code> and <code>tests</code>: no issues. The website import code ran against a local HTTP server. 152 page runs of the dashboard code ran against throwaway stand-ins for Streamlit and Plotly. Headless Chrome rendered the preview pages in both modes, and opened this guide for 53 behaviour checks with no console errors.</p>
+        <p><span class="tag bad">Not run here</span> The real FastAPI tests, the real Streamlit tests (including the two website import tests), the real Streamlit page and its light-mode overrides, Plotly charts, a real website, and Windows. Please run <code>python -m pytest</code> on your machine and send me the output if anything fails.</p>
+      </div>
+      <div class="card c4" data-s="known limitations no authentication snapshot labels session">
+        <h3>Known limitations</h3>
+        <ul>
+          <li>No authentication. The API binds to <code>127.0.0.1</code>. Do not expose it to a network.</li>
+          <li>Live Network is a point-in-time snapshot, and live data cannot be scored.</li>
+          <li>The shipped sample has no labels, so no accuracy can be reported for it.</li>
+          <li>Rule severity thresholds are heuristics, not calibrated.</li>
+          <li>Session data, including the Dark or Light choice in the dashboard, is lost when the browser tab is refreshed.</li>
+          <li>The website import needs a direct link to a CSV with a header row, uses the first 100,000 rows and cannot log in.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="panel" id="p-help">
+      <h2>Help</h2>
+      <details class="q" data-s="backend offline dashboard uvicorn health"><summary>The dashboard says the backend is offline</summary><div class="ans">Start <code>uvicorn</code> first, check <code>CYBERGUARD_API_URL</code>, and open <code>http://127.0.0.1:8000/health</code>.</div></details>
+      <details class="q" data-s="degraded health dataset missing invalid"><summary><code>/health</code> shows degraded</summary><div class="ans">The dataset is missing or invalid. Read the <code>detail</code> field or the API terminal log.</div></details>
+      <details class="q" data-s="modulenotfound backend folder"><summary><code>ModuleNotFoundError: backend</code></summary><div class="ans">Run the commands from the <code>CyberGuard-AI</code> folder.</div></details>
+      <details class="q" data-s="process names unavailable permissions administrator"><summary>Process names say "Process info unavailable"</summary><div class="ans">It is a permissions limit. Start the API from an Administrator terminal. Names are left empty rather than guessed.</div></details>
+      <details class="q" data-s="accuracy cannot be established labels"><summary>Evaluation says accuracy cannot be established</summary><div class="ans">The dataset has no label column, or fewer than 25 normal or 25 anomalous labels.</div></details>
+      <details class="q" data-s="clock empty iframe streamlit upgrade width typeerror"><summary>The clock panel is empty, or a <code>TypeError</code> about <code>width</code></summary><div class="ans">Upgrade Streamlit with <code>pip install -U streamlit</code>.</div></details>
+      <details class="q" data-s="navigation unstyled cards plain buttons hard refresh selectors"><summary>Navigation rows or cards look unstyled</summary><div class="ans">Hard refresh the page (Ctrl+F5). If it persists, your Streamlit version changed its HTML, and the selectors in <code>frontend/theme.py</code> (the <code>st-key-navitem_</code> and <code>st-key-navactive_</code> rules) need an update.</div></details>
+      <details class="q" data-s="light mode dark input tab pop-up widget override"><summary>Light mode has a dark input, tab bar or pop-up somewhere</summary><div class="ans">A Streamlit widget was not covered by the light overrides, which could not be checked against the real widgets here. Note which one and look at <code>_LIGHT_OVERRIDES</code> in <code>frontend/theme.py</code>. Dark mode is the fully designed base.</div></details>
+      <details class="q" data-s="theme choice resets dark light refresh session"><summary>The Dark or Light choice resets</summary><div class="ans">It is kept in the session and is lost when the browser tab is refreshed.</div></details>
+      <details class="q" data-s="private network address blocked computer allow"><summary>"That address points at this computer or a private network"</summary><div class="ans">Intentional. For a trusted local server, set <code>CYBERGUARD_ALLOW_PRIVATE_URLS=1</code> before starting the dashboard.</div></details>
+      <details class="q" data-s="web page not data file html raw github blob"><summary>"That address returns a web page, not a data file"</summary><div class="ans">Open the file's Raw or Download link and paste that address. A GitHub <code>.../blob/...</code> link is converted for you.</div></details>
+      <details class="q" data-s="403 refused access login blocks scripts upload"><summary>"The website refused access (HTTP 403)"</summary><div class="ans">The file needs a login or blocks scripts. Download it in your browser and use Upload a file instead.</div></details>
+      <details class="q" data-s="features could not be matched by name choose closest"><summary>"Some features could not be matched by name"</summary><div class="ans">Expected for most public datasets. Choose the closest honest column for each feature, or leave the file alone if there is none.</div></details>
+      <details class="q" data-s="rows rejected after website import round decimal"><summary>Rows are rejected after a website import</summary><div class="ans">Switch on Round decimal numbers, then read the validation report for the reasons.</div></details>
+      <h2>Explaining the project</h2>
+      <div class="card c2" data-s="interview explain project problem method evaluation design honesty engineering next step">
+        <ol>
+          <li><b>Problem:</b> find unusual traffic without labelled attacks, so supervised learning is not possible by default.</li>
+          <li><b>Method:</b> an Isolation Forest isolates points with random splits. Anomalies need fewer splits, so they score lower.</li>
+          <li><b>Evaluation:</b> without labels it only checks stability and says accuracy cannot be established. With labels it tunes on a validation split and reports once on a held-out test split, with the majority-class baseline beside accuracy.</li>
+          <li><b>Design:</b> the model sits behind a validated REST API, the dashboard talks to it over HTTP, and the model result and the rule severity are kept apart on purpose.</li>
+          <li><b>Honesty:</b> the 10 percent flagged on training data follows from <code>contamination</code>. Live socket data cannot provide bytes per connection or failures, so it is shown but not scored.</li>
+          <li><b>Engineering:</b> one palette drives two themes with a tested contrast floor, the website import is pure Python with its safety rules under test, and what could not be tested is written down.</li>
+          <li><b>Next step:</b> a labelled dataset with an honest equivalent for every feature, a byte-level data source, and real screenshots from a running app.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>CyberGuard AI v3.3.1. This guide is one file with no external resources. It uses relative paths to the pictures in <code>docs/images/</code>, so keep it inside the <code>docs</code> folder.</footer>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <button type="button" class="p" aria-label="Previous image">&lsaquo;</button>
+  <img alt="" src="">
+  <p class="cap"></p>
+  <button type="button" class="n" aria-label="Next image">&rsaquo;</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  root.classList.remove("nojs");
+  root.classList.add("js");
+
+  /* ---------- storage that never throws ---------- */
+  function load(key, fallback) { try { var v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; } }
+  function save(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode: ignore */ } }
+
+  /* ---------- theme ---------- */
+  var mode = load("cg-guide-mode", "");
+  if (mode !== "dark" && mode !== "light") {
+    mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  function setMode(m) {
+    mode = m; root.setAttribute("data-theme", m); save("cg-guide-mode", m);
+    document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === m)); });
+    renderShot();
+  }
+  document.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+  document.querySelectorAll("[data-mode-set]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode-set")); }); });
+
+  /* ---------- tabs ---------- */
+  var tabs = ["start", "new", "pages", "diagrams", "data", "how", "config", "status", "help"];
+  var current = "start";
+  var msg = document.getElementById("msg");
+  function show(id) {
+    if (tabs.indexOf(id) < 0) { id = "start"; }
+    current = id;
+    document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("on", p.id === "p-" + id); });
+    document.querySelectorAll("nav.tabs button").forEach(function (b) {
+      if (b.getAttribute("data-tab") === id) { b.setAttribute("aria-current", "page"); } else { b.removeAttribute("aria-current"); }
+    });
+    try { history.replaceState(null, "", "#" + id); } catch (e) { /* file URLs in some browsers */ }
+  }
+  document.querySelectorAll("nav.tabs button").forEach(function (b) {
+    b.addEventListener("click", function () { clearSearch(); show(b.getAttribute("data-tab")); window.scrollTo(0, 0); });
+  });
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { clearSearch(); show(b.getAttribute("data-go")); window.scrollTo(0, 0); });
+  });
+  window.addEventListener("hashchange", function () { show(location.hash.replace("#", "")); });
+
+  /* ---------- search ---------- */
+  var q = document.getElementById("q");
+  var blocks = Array.prototype.slice.call(document.querySelectorAll("[data-s]"));
+  blocks.forEach(function (b) { b._text = ((b.getAttribute("data-s") || "") + " " + b.textContent).toLowerCase(); });
+  function clearSearch() {
+    if (!q.value) { return; }
+    q.value = ""; runSearch();
+  }
+  function runSearch() {
+    var terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var panels = document.querySelectorAll(".panel");
+    if (!terms.length) {
+      document.body.classList.remove("searching");
+      blocks.forEach(function (b) { b.hidden = false; });
+      panels.forEach(function (p) { p.classList.remove("nomatch"); });
+      msg.textContent = "";
+      show(current);
+      return;
+    }
+    document.body.classList.add("searching");
+    var hits = 0;
+    blocks.forEach(function (b) {
+      var ok = terms.every(function (t) { return b._text.indexOf(t) >= 0; });
+      b.hidden = !ok;
+      if (ok) { hits += 1; }
+    });
+    panels.forEach(function (p) { p.classList.toggle("nomatch", !p.querySelector("[data-s]:not([hidden])")); });
+    msg.textContent = hits ? hits + " matching block" + (hits === 1 ? "" : "s") + ". Clear the box to go back to the tabs." : "Nothing matches. Try a shorter word.";
+  }
+  q.addEventListener("input", runSearch);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+  });
+
+  /* ---------- copy buttons on every code block ---------- */
+  document.querySelectorAll(".pre-wrap").forEach(function (w) {
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.textContent = "Copy"; btn.setAttribute("aria-label", "Copy this code");
+    btn.addEventListener("click", function () {
+      var text = w.querySelector("pre").textContent;
+      function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1400); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+    w.appendChild(btn);
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) { /* nothing more to try */ }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- remembered checklist ---------- */
+  var ticks = {};
+  try { ticks = JSON.parse(load("cg-guide-ticks", "{}")) || {}; } catch (e) { ticks = {}; }
+  document.querySelectorAll("input[data-k]").forEach(function (c) {
+    c.checked = !!ticks[c.getAttribute("data-k")];
+    c.addEventListener("change", function () { ticks[c.getAttribute("data-k")] = c.checked; save("cg-guide-ticks", JSON.stringify(ticks)); });
+  });
+
+  /* ---------- screenshot gallery ---------- */
+  var SHOTS = [
+    ["overview", "Overview", "Greeting and one-line status, a status bar, four live cards, four scan cards, the traffic chart beside the clock and calendar, then normal vs anomalous, threat severity, protocol distribution, security events and recent activity."],
+    ["live", "Live Network", "Real sockets and counters read from the operating system: six cards, TCP vs UDP, connection states, sent and received, top remote ports and the connection explorer."],
+    ["traffic-explore", "Traffic Explorer: Explore", "Summary cards, normal vs anomaly, top ports, connections vs failed connections, the distribution of one feature and the records table."],
+    ["traffic-data", "Traffic Explorer: Data and Model", "The data source, the model, and the From a website form after a download: the preview, the five matched features, the rounding option and the button that makes it the active dataset."],
+    ["detection", "Detection Center", "Result cards, the anomaly score distribution with the zero threshold, severity of the flagged records, and results with the model prediction and rule severity in separate columns."],
+    ["threats", "Threat Analysis", "Flagged records by severity and port, every scanned record on one scatter plot, and a table that says why each record stands out."],
+    ["reports", "Reports", "Four focused reports and the complete summary, each as Markdown plus the CSV behind it."],
+    ["settings", "Settings", "Backend test, model details, monitoring and display preferences."]
+  ];
+  var shotIdx = 0;
+  var shotMode = "follow";
+  var picker = document.getElementById("shotpicker");
+  var view = document.getElementById("shotview");
+  var cap = document.getElementById("shotcap");
+  SHOTS.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = s[1]; b.setAttribute("aria-pressed", String(i === 0));
+    b.addEventListener("click", function () { shotIdx = i; renderShot(); });
+    picker.appendChild(b);
+  });
+  function shotImg(name, m, alt) {
+    var im = document.createElement("img");
+    im.className = "shot"; im.src = "images/screens/" + name + "-" + m + ".png"; im.alt = alt; im.loading = "lazy";
+    im.setAttribute("data-lb", "shots"); im.setAttribute("data-cap", alt);
+    return im;
+  }
+  function renderShot() {
+    var s = SHOTS[shotIdx];
+    Array.prototype.forEach.call(picker.children, function (b, i) { b.setAttribute("aria-pressed", String(i === shotIdx)); });
+    view.textContent = "";
+    if (shotMode === "both") {
+      var pair = document.createElement("div"); pair.className = "pair";
+      ["dark", "light"].forEach(function (m) {
+        var f = document.createElement("figure"); var c = document.createElement("figcaption"); c.textContent = m;
+        f.appendChild(c); f.appendChild(shotImg(s[0], m, s[1] + " page, " + m + " mode")); pair.appendChild(f);
+      });
+      view.appendChild(pair);
+    } else {
+      var m = shotMode === "follow" ? mode : shotMode;
+      view.appendChild(shotImg(s[0], m, s[1] + " page, " + m + " mode"));
+    }
+    cap.textContent = s[2];
+  }
+  document.getElementById("shotmode").addEventListener("change", function (e) { shotMode = e.target.value; renderShot(); });
+
+  /* ---------- diagram grid ---------- */
+  var DIAGRAMS = [
+    ["architecture", "Architecture", "Browser, Streamlit dashboard, FastAPI backend, data, saved model and the operating system."],
+    ["data-flow", "Data flow", "From the server CSV, an upload or a website, through the validator and the scan, to every page."],
+    ["request-lifecycle", "Request lifecycle", "What happens between pressing Run dataset scan and the charts updating."],
+    ["ml-pipeline", "Machine learning pipeline", "Training and evaluation, with and without labels."],
+    ["severity-rules", "Model result and rule severity", "Two separate answers that are allowed to disagree."],
+    ["url-import", "Website import", "Eight steps from pasting an address to using the dataset."],
+    ["page-map", "Page map", "The seven pages and the top bar with the Dark and Light switch."],
+    ["theme-system", "Theme system", "Palette swatches for both modes, chart colours and the glowing border recipe."],
+    ["project-structure", "Project structure", "Folders and the job of each file group."],
+    ["verification", "What was tested", "What ran, what ran partly and what did not run."]
+  ];
+  var grid = document.getElementById("diagramgrid");
+  DIAGRAMS.forEach(function (d) {
+    var f = document.createElement("figure");
+    var im = document.createElement("img");
+    im.className = "shot"; im.src = "images/diagrams/" + d[0] + ".svg"; im.alt = d[1] + " diagram"; im.loading = "lazy";
+    im.setAttribute("data-lb", "diagrams"); im.setAttribute("data-cap", d[1] + ": " + d[2]);
+    var c = document.createElement("figcaption"); c.textContent = d[1];
+    var s = document.createElement("span"); s.textContent = d[2]; c.appendChild(s);
+    f.appendChild(im); f.appendChild(c); grid.appendChild(f);
+  });
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById("lb");
+  var lbImg = lb.querySelector("img");
+  var lbCap = lb.querySelector(".cap");
+  var lbList = [], lbPos = 0, lastFocus = null;
+  function lbShow() {
+    var el = lbList[lbPos];
+    lbImg.src = el.getAttribute("src"); lbImg.alt = el.alt || "";
+    lbCap.textContent = el.getAttribute("data-cap") || el.alt || "";
+    var many = lbList.length > 1;
+    lb.querySelector(".p").hidden = !many; lb.querySelector(".n").hidden = !many;
+  }
+  function lbOpen(el) {
+    var group = el.getAttribute("data-lb");
+    lbList = Array.prototype.filter.call(document.querySelectorAll('img[data-lb="' + group + '"]'), function (i) { return i.offsetParent !== null; });
+    lbPos = Math.max(0, lbList.indexOf(el));
+    lastFocus = document.activeElement;
+    lb.hidden = false; lbShow(); lb.querySelector(".x").focus();
+  }
+  function lbClose() { lb.hidden = true; lbImg.src = ""; if (lastFocus && lastFocus.focus) { lastFocus.focus(); } }
+  function lbMove(d) { if (lbList.length > 1) { lbPos = (lbPos + d + lbList.length) % lbList.length; lbShow(); } }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG" && t.hasAttribute("data-lb") && lb.hidden) { lbOpen(t); }
+  });
+  lb.querySelector(".x").addEventListener("click", lbClose);
+  lb.querySelector(".p").addEventListener("click", function () { lbMove(-1); });
+  lb.querySelector(".n").addEventListener("click", function () { lbMove(1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) { lbClose(); } });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) { return; }
+    if (e.key === "Escape") { lbClose(); } else if (e.key === "ArrowLeft") { lbMove(-1); } else if (e.key === "ArrowRight") { lbMove(1); }
+  });
+
+  /* ---------- website import stepper ---------- */
+  var STEPS = [
+    ["Paste an address", "GitHub and Hugging Face file pages (.../blob/...) become download links, and https is added if you leave it out.", "frontend/webdata.py: normalize_url"],
+    ["Check the address", "Only http and https, no user name or password. An address that resolves to this computer, a private network or a link-local range is blocked, and so is every redirect that leads there.", "frontend/webdata.py: check_target"],
+    ["Download", "Streamed, at most 25 MB, 5 seconds to connect and 25 to read, at most 5 redirects (each one checked again), gzip unpacked with the same size cap.", "frontend/webdata.py: fetch"],
+    ["Refuse web pages", "An HTML page is not data. You get a hint to open the file's Raw or Download link instead.", "frontend/webdata.py: fetch, _looks_like_html"],
+    ["Read the table", "Comma, semicolon, tab or pipe is detected. At most 100,000 rows, and only the columns you chose are kept.", "frontend/webdata.py: read_table"],
+    ["Match the columns", "Common names such as dst_port, src_bytes and num_failed_logins are recognised. Nothing is guessed: whatever is left shows (none) and you choose.", "frontend/webdata.py: suggest_mapping, mapping_problem"],
+    ["Prepare", "Optional rounding to whole numbers. In the label column, normal, benign and 0 mean normal and every other value means anomaly (you can change the words).", "frontend/webdata.py: apply_mapping"],
+    ["Validate and use", "The same validator as an upload. Invalid rows are counted by reason and excluded. The result becomes the active dataset for every page and the deployed model scores it. It does not retrain.", "frontend/views/web_import.py: _use, then store_upload"]
+  ];
+  var step = 0;
+  var dots = document.getElementById("stepdots");
+  var stepCodeEl = document.getElementById("stepcode");
+  STEPS.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = String(i + 1); b.setAttribute("aria-label", "Step " + (i + 1) + ": " + s[0]);
+    b.addEventListener("click", function () { step = i; renderStep(); });
+    dots.appendChild(b);
+  });
+  function renderStep() {
+    var s = STEPS[step];
+    document.getElementById("steptitle").textContent = "Step " + (step + 1) + " of " + STEPS.length + ": " + s[0];
+    document.getElementById("steptext").textContent = s[1];
+    stepCodeEl.textContent = "Where in the code: " + s[2];
+    document.getElementById("stepbar").style.width = ((step + 1) / STEPS.length * 100) + "%";
+    Array.prototype.forEach.call(dots.children, function (b, i) {
+      if (i === step) { b.setAttribute("aria-current", "step"); } else { b.removeAttribute("aria-current"); }
+      b.classList.toggle("done", i < step);
+    });
+    document.getElementById("stepprev").disabled = step === 0;
+    document.getElementById("stepnext").disabled = step === STEPS.length - 1;
+  }
+  document.getElementById("stepprev").addEventListener("click", function () { if (step > 0) { step -= 1; renderStep(); } });
+  document.getElementById("stepnext").addEventListener("click", function () { if (step < STEPS.length - 1) { step += 1; renderStep(); } });
+
+  /* ---------- severity tester (same rule as backend/rules.py) ---------- */
+  var fc = document.getElementById("fc");
+  function rule() {
+    var n = parseInt(fc.value, 10);
+    var lvl = document.getElementById("lvl");
+    var txt = document.getElementById("lvltext");
+    var mk = document.getElementById("mk");
+    if (isNaN(n) || n < 0) { lvl.textContent = "Enter 0 or more"; lvl.className = "level Medium"; txt.textContent = ""; return; }
+    var level = n >= 10 ? "High" : (n >= 5 ? "Medium" : "Low");
+    lvl.textContent = level; lvl.className = "level " + level;
+    txt.textContent = n + " failed connection(s); rule: High if >= 10, Medium if >= 5, otherwise Low";
+    mk.style.left = Math.min(n, 15) / 15 * 100 + "%";
+  }
+  fc.addEventListener("input", rule);
+
+  /* ---------- settings filter ---------- */
+  var cfgf = document.getElementById("cfgfilter");
+  cfgf.addEventListener("input", function () {
+    var t = cfgf.value.trim().toLowerCase();
+    document.querySelectorAll("#cfgtable tbody tr").forEach(function (r) { r.hidden = t && r.textContent.toLowerCase().indexOf(t) < 0; });
+  });
+
+  /* ---------- start ---------- */
+  setMode(mode);
+  renderStep();
+  rule();
+  show(location.hash.replace("#", "") || "start");
+})();
+</script>
+</body>
+</html>
