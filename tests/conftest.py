@@ -6,6 +6,11 @@ every test gets its own small synthetic dataset and model path in a temp folder.
 
 from __future__ import annotations
 
+import os
+
+# Tests talk to their own API stubs; never start the real API inside the dashboard.
+os.environ.setdefault("CYBERGUARD_EMBED_API", "0")
+
 import numpy as np
 import pandas as pd
 import pytest

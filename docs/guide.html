@@ -399,6 +399,7 @@ python -m pytest</pre></div></div></li>
           <tr><td><code>CYBERGUARD_MAX_EVAL_ROWS</code></td><td><code>100000</code></td><td>Maximum rows for one evaluation (minimum 100).</td></tr>
           <tr><td><code>CYBERGUARD_LOG_LEVEL</code></td><td><code>INFO</code></td><td><code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>.</td></tr>
           <tr><td><code>CYBERGUARD_API_URL</code></td><td><code>http://127.0.0.1:8000</code></td><td>Where the dashboard finds the API.</td></tr>
+          <tr><td><code>CYBERGUARD_EMBED_API</code></td><td><code>auto</code></td><td><code>auto</code> starts the API inside the dashboard process when nothing answers at a local <code>CYBERGUARD_API_URL</code> (used on Streamlit Community Cloud). <code>1</code> always tries, <code>0</code> never does.</td></tr>
           <tr><td><code>CYBERGUARD_ALLOW_PRIVATE_URLS</code></td><td>unset</td><td>Set to <code>1</code> to let the website import reach this computer or a private network (a trusted local server). Read by the dashboard process.</td></tr>
         </tbody></table>
       </div>

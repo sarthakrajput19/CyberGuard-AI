@@ -10,6 +10,8 @@ An Isolation Forest behind a FastAPI backend, a Streamlit dashboard in front, a 
   <img alt="CyberGuard AI overview page in dark mode and in light mode" src="docs/images/hero.png" width="100%">
 </picture>
 
+<p><b>Live demo:</b> <a href="https://cyberguard-ai-sarthak.streamlit.app">cyberguard-ai-sarthak.streamlit.app</a></p>
+
 <p>
 <a href="#at-a-glance">At a glance</a> &nbsp;·&nbsp;
 <a href="#what-is-new-in-v331">What is new</a> &nbsp;·&nbsp;
@@ -120,6 +122,18 @@ v3.1 redesigned the dashboard. The backend, the model and the ML workflow were u
 Earlier versions: v3.0 added the seven-page layout, the honest evaluation workflow and live monitoring. v2.0 was the first working version.
 
 </details>
+
+<p align="right"><a href="#cyberguard-ai">Back to top</a></p>
+
+## Deploy on Streamlit Community Cloud
+
+The hosted demo runs the dashboard and the API in one process: when nothing answers at the local `CYBERGUARD_API_URL`, the dashboard starts the FastAPI app with uvicorn in a background thread (`frontend/embedded_api.py`) and still talks to it over HTTP.
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub.
+2. **Create app** → repository `sarthakrajput19/CyberGuard-AI`, branch `main`, main file `frontend/dashboard.py`.
+3. **Advanced settings** → Python 3.12. No secrets are needed.
+
+On the hosted demo the Live Network page shows the sockets of the cloud container, not of your computer.
 
 <p align="right"><a href="#cyberguard-ai">Back to top</a></p>
 
@@ -605,6 +619,7 @@ All optional. Set before starting the API or dashboard, for example `set CYBERGU
 | `CYBERGUARD_MAX_EVAL_ROWS` | `100000` | Maximum rows for one evaluation (minimum 100). |
 | `CYBERGUARD_LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR`. |
 | `CYBERGUARD_API_URL` | `http://127.0.0.1:8000` | Where the dashboard finds the API. |
+| `CYBERGUARD_EMBED_API` | `auto` | `auto` starts the API inside the dashboard process when nothing answers at a local `CYBERGUARD_API_URL` (used on Streamlit Community Cloud). `1` always tries, `0` never does. |
 | `CYBERGUARD_ALLOW_PRIVATE_URLS` | unset | Set to `1` to let the website import download from this computer or a private network (a trusted local server). Off by default. Read by the dashboard process. |
 
 ## Design notes

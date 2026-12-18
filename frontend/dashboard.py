@@ -1,6 +1,7 @@
 """CyberGuard AI: SOC dashboard (Streamlit entry point).
 
-Start the API first, then from the project root run::
+Start the API first (or let the dashboard start it in-process, see
+``frontend/embedded_api.py``), then from the project root run::
 
     streamlit run frontend/dashboard.py
 
@@ -26,6 +27,7 @@ from backend import __version__  # noqa: E402
 from backend.config import Settings  # noqa: E402
 from frontend import ui  # noqa: E402
 from frontend.icons import svg  # noqa: E402
+from frontend.embedded_api import ensure_api  # noqa: E402
 from frontend.common import (  # noqa: E402
     PAGE_KEY,
     Context,
@@ -135,6 +137,7 @@ def main() -> None:
 
     mode = set_mode(theme_mode())
     inject_css(mode)
+    ensure_api(settings.api_url)
     health = fetch_health(settings.api_url)
     model = fetch_model_info(settings.api_url) if health.get("online") else None
     dataset, notices = active_dataset(settings)
